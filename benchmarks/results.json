@@ -1,0 +1,1210 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-29T11:20:23Z",
+  "command": "uv run --python 3.12 --extra onnx python benchmarks/bench.py --index-size 500 --upstream-delay-ms 350 --latency-repeats 5 --hit-samples 20",
+  "environment": {
+    "cpu": "Apple M3",
+    "architecture": "arm64",
+    "memory_gib": 8.0,
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.12.7",
+    "python_implementation": "CPython",
+    "packages": {
+      "numpy": "2.6.0",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.23.3",
+      "fastapi": "0.170.2",
+      "uvicorn": "0.58.0",
+      "httpx": "0.29.0"
+    }
+  },
+  "model": {
+    "name": "onnx-minilm-l6-v2-quantized",
+    "dimension": 384,
+    "normalized": true,
+    "pooling": "mean_attention_mask",
+    "max_length": 256,
+    "batch_size": 32,
+    "model_files": {
+      "model_quantized.onnx": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+      "tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+    },
+    "repository": "Xenova/all-MiniLM-L6-v2",
+    "source_url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2"
+  },
+  "dataset": {
+    "anchors": 12,
+    "paraphrases": 48,
+    "exact_repeats": 12,
+    "negatives": 48,
+    "negatives_hard": 24,
+    "negatives_unrelated": 24,
+    "index_entries": 500,
+    "anchor_entries": 12,
+    "synthetic_filler_entries": 488,
+    "filler_generator": "deterministic strided grid: 'How can I {action} {object} using {surface}?'",
+    "files": [
+      "benchmarks/data/anchors.jsonl",
+      "benchmarks/data/paraphrases.jsonl",
+      "benchmarks/data/negatives.jsonl"
+    ]
+  },
+  "threshold": {
+    "selected": 0.8,
+    "selection": "automatic",
+    "selection_rule": "maximize paraphrase recall over 0.30..0.95 in 0.01 steps subject to total negative FPR <= 5%; ties prefer lower FPR, then the higher threshold",
+    "objective": "maximum paraphrase recall subject to total negative FPR <= 5%, in-sample",
+    "grid": {
+      "min": 0.3,
+      "max": 0.95,
+      "step": 0.01
+    },
+    "selected_point": {
+      "threshold": 0.8,
+      "correct_paraphrase_hits": 18,
+      "paraphrase_recall": 0.375,
+      "false_positives": 2,
+      "negative_fpr": 0.041666666666666664,
+      "youden_j": 0.3333333333333333
+    }
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.45,
+      "correct_paraphrase_hits": 47,
+      "paraphrase_recall": 0.9791666666666666,
+      "false_positives": 21,
+      "negative_fpr": 0.4375,
+      "youden_j": 0.5416666666666666
+    },
+    {
+      "threshold": 0.5,
+      "correct_paraphrase_hits": 47,
+      "paraphrase_recall": 0.9791666666666666,
+      "false_positives": 18,
+      "negative_fpr": 0.375,
+      "youden_j": 0.6041666666666666
+    },
+    {
+      "threshold": 0.55,
+      "correct_paraphrase_hits": 44,
+      "paraphrase_recall": 0.9166666666666666,
+      "false_positives": 15,
+      "negative_fpr": 0.3125,
+      "youden_j": 0.6041666666666666
+    },
+    {
+      "threshold": 0.6,
+      "correct_paraphrase_hits": 42,
+      "paraphrase_recall": 0.875,
+      "false_positives": 14,
+      "negative_fpr": 0.2916666666666667,
+      "youden_j": 0.5833333333333333
+    },
+    {
+      "threshold": 0.65,
+      "correct_paraphrase_hits": 38,
+      "paraphrase_recall": 0.7916666666666666,
+      "false_positives": 12,
+      "negative_fpr": 0.25,
+      "youden_j": 0.5416666666666666
+    },
+    {
+      "threshold": 0.7,
+      "correct_paraphrase_hits": 30,
+      "paraphrase_recall": 0.625,
+      "false_positives": 9,
+      "negative_fpr": 0.1875,
+      "youden_j": 0.4375
+    },
+    {
+      "threshold": 0.75,
+      "correct_paraphrase_hits": 24,
+      "paraphrase_recall": 0.5,
+      "false_positives": 6,
+      "negative_fpr": 0.125,
+      "youden_j": 0.375
+    },
+    {
+      "threshold": 0.8,
+      "correct_paraphrase_hits": 18,
+      "paraphrase_recall": 0.375,
+      "false_positives": 2,
+      "negative_fpr": 0.041666666666666664,
+      "youden_j": 0.3333333333333333
+    },
+    {
+      "threshold": 0.85,
+      "correct_paraphrase_hits": 10,
+      "paraphrase_recall": 0.20833333333333334,
+      "false_positives": 0,
+      "negative_fpr": 0.0,
+      "youden_j": 0.20833333333333334
+    },
+    {
+      "threshold": 0.9,
+      "correct_paraphrase_hits": 5,
+      "paraphrase_recall": 0.10416666666666667,
+      "false_positives": 0,
+      "negative_fpr": 0.0,
+      "youden_j": 0.10416666666666667
+    }
+  ],
+  "hit_rates": {
+    "paraphrases": {
+      "count": 48,
+      "exact_only_hits": 0,
+      "exact_only_hit_rate": 0.0,
+      "semantic_cache_hits": 18,
+      "semantic_cache_hit_rate": 0.375,
+      "semantic_hits": 18,
+      "semantic_hit_rate": 0.375,
+      "raw_semantic_matches": 18,
+      "raw_semantic_match_rate": 0.375
+    },
+    "exact_repeats": {
+      "count": 12,
+      "exact_only_hits": 12,
+      "exact_only_hit_rate": 1.0,
+      "semantic_cache_hits": 12,
+      "semantic_cache_hit_rate": 1.0,
+      "semantic_hits": 12,
+      "semantic_hit_rate": 1.0
+    },
+    "all_positives": {
+      "count": 60,
+      "exact_only_hits": 12,
+      "exact_only_hit_rate": 0.2,
+      "semantic_cache_hits": 30,
+      "semantic_cache_hit_rate": 0.5,
+      "semantic_hits": 30,
+      "semantic_hit_rate": 0.5
+    }
+  },
+  "false_positive": {
+    "negatives": 48,
+    "false_positives": 2,
+    "fpr": 0.041666666666666664,
+    "hard": {
+      "count": 24,
+      "false_positives": 2,
+      "fpr": 0.08333333333333333
+    },
+    "unrelated": {
+      "count": 24,
+      "false_positives": 0,
+      "fpr": 0.0
+    },
+    "all": {
+      "count": 48,
+      "false_positives": 2,
+      "fpr": 0.041666666666666664
+    }
+  },
+  "latency": {
+    "index_size": 500,
+    "semantic_query_count": 96,
+    "repeats": 5,
+    "exact_key_lookup": {
+      "samples": 2000,
+      "p50_us": 3.29,
+      "p95_us": 3.79,
+      "mean_us": 3.33
+    },
+    "embedding_plus_semantic_lookup": {
+      "samples": 480,
+      "p50_ms": 1.031,
+      "p95_ms": 1.394,
+      "mean_ms": 1.099,
+      "min_ms": 0.755,
+      "max_ms": 9.296
+    },
+    "warm_index_seconds": 0.3052,
+    "warm_embedding_seconds": 0.2945,
+    "warm_store_seconds": 0.0107
+  },
+  "end_to_end_http": {
+    "transport": "uvicorn on 127.0.0.1 (ephemeral port) + httpx.Client",
+    "mock_upstream_delay_ms": 350.0,
+    "exact_hit": {
+      "samples": 20,
+      "p50_ms": 0.376,
+      "p95_ms": 0.405,
+      "mean_ms": 0.38,
+      "min_ms": 0.36,
+      "max_ms": 0.414
+    },
+    "semantic_hit": {
+      "samples": 20,
+      "p50_ms": 1.612,
+      "p95_ms": 1.747,
+      "mean_ms": 1.613,
+      "min_ms": 1.4,
+      "max_ms": 1.748
+    },
+    "mock_upstream_miss": {
+      "samples": 5,
+      "p50_ms": 359.478,
+      "p95_ms": 367.682,
+      "mean_ms": 360.451,
+      "min_ms": 354.067,
+      "max_ms": 369.194
+    },
+    "speedup_vs_mock_delay_median": {
+      "exact_hit": 930.85,
+      "semantic_hit": 217.12
+    }
+  },
+  "scores": {
+    "paraphrases": [
+      {
+        "id": "p-001",
+        "intent": "password_reset",
+        "query": "I forgot my password to the customer portal, what should I do?",
+        "exact_hit": false,
+        "nearest_id": "anchor:password_reset",
+        "similarity": 0.881637,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-002",
+        "intent": "password_reset",
+        "query": "What is the process to change my customer portal password?",
+        "exact_hit": false,
+        "nearest_id": "anchor:password_reset",
+        "similarity": 0.851252,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-003",
+        "intent": "password_reset",
+        "query": "I can't sign in because I lost my customer portal password.",
+        "exact_hit": false,
+        "nearest_id": "anchor:password_reset",
+        "similarity": 0.816432,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-004",
+        "intent": "password_reset",
+        "query": "What steps recover access to my customer portal account?",
+        "exact_hit": false,
+        "nearest_id": "anchor:password_reset",
+        "similarity": 0.701229,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-005",
+        "intent": "api_rate_limit_increase",
+        "query": "What is the procedure to raise our organization's API request limit?",
+        "exact_hit": false,
+        "nearest_id": "anchor:api_rate_limit_increase",
+        "similarity": 0.824239,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-006",
+        "intent": "api_rate_limit_increase",
+        "query": "Our integration is hitting API throttling; how do we get a higher quota?",
+        "exact_hit": false,
+        "nearest_id": "anchor:api_rate_limit_increase",
+        "similarity": 0.733061,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-007",
+        "intent": "api_rate_limit_increase",
+        "query": "Where do I request more API calls per minute for my company?",
+        "exact_hit": false,
+        "nearest_id": "anchor:api_rate_limit_increase",
+        "similarity": 0.640614,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-008",
+        "intent": "api_rate_limit_increase",
+        "query": "How can our team increase the maximum number of API requests allowed?",
+        "exact_hit": false,
+        "nearest_id": "anchor:api_rate_limit_increase",
+        "similarity": 0.746272,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-009",
+        "intent": "download_invoice",
+        "query": "How do I get a copy of the most recent bill for my plan?",
+        "exact_hit": false,
+        "nearest_id": "anchor:download_invoice",
+        "similarity": 0.576863,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-010",
+        "intent": "download_invoice",
+        "query": "I need a PDF of this month's subscription invoice; where is it?",
+        "exact_hit": false,
+        "nearest_id": "anchor:download_invoice",
+        "similarity": 0.804825,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-011",
+        "intent": "download_invoice",
+        "query": "What's the link to view and save my newest billing statement?",
+        "exact_hit": false,
+        "nearest_id": "anchor:download_invoice",
+        "similarity": 0.533936,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-012",
+        "intent": "download_invoice",
+        "query": "Can you tell me how to retrieve my current invoice from the billing page?",
+        "exact_hit": false,
+        "nearest_id": "anchor:download_invoice",
+        "similarity": 0.682815,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-013",
+        "intent": "verify_webhook_python",
+        "query": "What is the correct way to validate incoming webhook signatures with Python?",
+        "exact_hit": false,
+        "nearest_id": "anchor:verify_webhook_python",
+        "similarity": 0.918105,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-014",
+        "intent": "verify_webhook_python",
+        "query": "Show me how to check that a webhook request is authentic using Python.",
+        "exact_hit": false,
+        "nearest_id": "anchor:verify_webhook_python",
+        "similarity": 0.823466,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-015",
+        "intent": "verify_webhook_python",
+        "query": "I'm implementing webhook signature verification in a Python service; how should I do it?",
+        "exact_hit": false,
+        "nearest_id": "anchor:verify_webhook_python",
+        "similarity": 0.905838,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-016",
+        "intent": "verify_webhook_python",
+        "query": "How can my Python app confirm the HMAC signature on a webhook payload?",
+        "exact_hit": false,
+        "nearest_id": "anchor:verify_webhook_python",
+        "similarity": 0.8158,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-017",
+        "intent": "configure_saml_sso",
+        "query": "What steps are needed to set up SAML-based SSO for our workspace?",
+        "exact_hit": false,
+        "nearest_id": "anchor:configure_saml_sso",
+        "similarity": 0.6221,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-018",
+        "intent": "configure_saml_sso",
+        "query": "Can you walk me through enabling single sign-on with SAML for my team?",
+        "exact_hit": false,
+        "nearest_id": "anchor:configure_saml_sso",
+        "similarity": 0.894614,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-019",
+        "intent": "configure_saml_sso",
+        "query": "How do I connect our identity provider using SAML so my team can use SSO?",
+        "exact_hit": false,
+        "nearest_id": "anchor:configure_saml_sso",
+        "similarity": 0.726893,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-020",
+        "intent": "configure_saml_sso",
+        "query": "What's required to turn on SAML SSO for our organization's users?",
+        "exact_hit": false,
+        "nearest_id": "anchor:configure_saml_sso",
+        "similarity": 0.62931,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-021",
+        "intent": "refund_duplicate_charge",
+        "query": "I was billed twice this month; how do I get my money back?",
+        "exact_hit": false,
+        "nearest_id": "anchor:refund_duplicate_charge",
+        "similarity": 0.651469,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-022",
+        "intent": "refund_duplicate_charge",
+        "query": "What is the process for getting a refund after being charged two times?",
+        "exact_hit": false,
+        "nearest_id": "anchor:refund_duplicate_charge",
+        "similarity": 0.771241,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-023",
+        "intent": "refund_duplicate_charge",
+        "query": "My card shows a double payment to you; how can I request reimbursement?",
+        "exact_hit": false,
+        "nearest_id": "anchor:refund_duplicate_charge",
+        "similarity": 0.574953,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-024",
+        "intent": "refund_duplicate_charge",
+        "query": "How do I dispute and recover the extra payment from a duplicate billing?",
+        "exact_hit": false,
+        "nearest_id": "anchor:refund_duplicate_charge",
+        "similarity": 0.67003,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-025",
+        "intent": "export_workspace_csv",
+        "query": "What's the best way to download every record in my workspace as a CSV file?",
+        "exact_hit": false,
+        "nearest_id": "anchor:export_workspace_csv",
+        "similarity": 0.759461,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-026",
+        "intent": "export_workspace_csv",
+        "query": "Can you tell me how to get a complete CSV export of our workspace data?",
+        "exact_hit": false,
+        "nearest_id": "anchor:export_workspace_csv",
+        "similarity": 0.910892,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-027",
+        "intent": "export_workspace_csv",
+        "query": "I need to extract all data from my workspace into CSV format; where do I start?",
+        "exact_hit": false,
+        "nearest_id": "anchor:export_workspace_csv",
+        "similarity": 0.864605,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-028",
+        "intent": "export_workspace_csv",
+        "query": "What steps do I take to save the entire workspace dataset to a CSV file?",
+        "exact_hit": false,
+        "nearest_id": "anchor:export_workspace_csv",
+        "similarity": 0.828308,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-029",
+        "intent": "rotate_api_key",
+        "query": "What's the safest way to replace a live API key without breaking my application?",
+        "exact_hit": false,
+        "nearest_id": "anchor:rotate_api_key",
+        "similarity": 0.534181,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-030",
+        "intent": "rotate_api_key",
+        "query": "How can I roll over an API key while keeping my service running continuously?",
+        "exact_hit": false,
+        "nearest_id": "anchor:rotate_api_key",
+        "similarity": 0.675494,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-031",
+        "intent": "rotate_api_key",
+        "query": "What procedure lets me swap out an API key without causing outages?",
+        "exact_hit": false,
+        "nearest_id": "anchor:rotate_api_key",
+        "similarity": 0.683279,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-032",
+        "intent": "rotate_api_key",
+        "query": "I need to renew a production API key without interrupting live traffic; how?",
+        "exact_hit": false,
+        "nearest_id": "anchor:rotate_api_key",
+        "similarity": 0.505602,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-033",
+        "intent": "delete_account_data",
+        "query": "What's the process to close my account and erase my information for good?",
+        "exact_hit": false,
+        "nearest_id": "anchor:delete_account_data",
+        "similarity": 0.729471,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-034",
+        "intent": "delete_account_data",
+        "query": "I want to remove my account entirely, including all stored personal data; how do I do that?",
+        "exact_hit": false,
+        "nearest_id": "anchor:delete_account_data",
+        "similarity": 0.877359,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-035",
+        "intent": "delete_account_data",
+        "query": "How can I request full deletion of my profile and personal information?",
+        "exact_hit": false,
+        "nearest_id": "anchor:delete_account_data",
+        "similarity": 0.698132,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-036",
+        "intent": "delete_account_data",
+        "query": "Where do I go to cancel my account permanently and wipe my data?",
+        "exact_hit": false,
+        "nearest_id": "anchor:delete_account_data",
+        "similarity": 0.814483,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-037",
+        "intent": "deploy_new_region",
+        "query": "What steps should I follow to launch my app in another geographic region?",
+        "exact_hit": false,
+        "nearest_id": "anchor:deploy_new_region",
+        "similarity": 0.673698,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-038",
+        "intent": "deploy_new_region",
+        "query": "How can I stand up my service in an additional region in the cloud?",
+        "exact_hit": false,
+        "nearest_id": "anchor:deploy_new_region",
+        "similarity": 0.618654,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-039",
+        "intent": "deploy_new_region",
+        "query": "What's involved in moving my application deployment to a different region?",
+        "exact_hit": false,
+        "nearest_id": "anchor:deploy_new_region",
+        "similarity": 0.751282,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-040",
+        "intent": "deploy_new_region",
+        "query": "Can you explain how to provision my app in a second cloud region?",
+        "exact_hit": false,
+        "nearest_id": "anchor:deploy_new_region",
+        "similarity": 0.787068,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-041",
+        "intent": "webhook_timeout_failures",
+        "query": "My webhook endpoint keeps timing out and missing events; what's wrong?",
+        "exact_hit": false,
+        "nearest_id": "filler:0338",
+        "similarity": 0.722567,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-042",
+        "intent": "webhook_timeout_failures",
+        "query": "What causes webhook requests to fail because of timeouts?",
+        "exact_hit": false,
+        "nearest_id": "anchor:webhook_timeout_failures",
+        "similarity": 0.834088,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-043",
+        "intent": "webhook_timeout_failures",
+        "query": "Why do my outgoing webhooks keep hitting timeout errors during delivery?",
+        "exact_hit": false,
+        "nearest_id": "anchor:webhook_timeout_failures",
+        "similarity": 0.917516,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-044",
+        "intent": "webhook_timeout_failures",
+        "query": "My webhook deliveries are not arriving and the logs show timeout failures; why?",
+        "exact_hit": false,
+        "nearest_id": "anchor:webhook_timeout_failures",
+        "similarity": 0.935872,
+        "correct_hit_at_threshold": true,
+        "raw_match_at_threshold": true
+      },
+      {
+        "id": "p-045",
+        "intent": "dashboard_readonly_access",
+        "query": "What's the easiest way to let a coworker view the dashboard without edit rights?",
+        "exact_hit": false,
+        "nearest_id": "anchor:dashboard_readonly_access",
+        "similarity": 0.709971,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-046",
+        "intent": "dashboard_readonly_access",
+        "query": "How can I grant someone view-only permission on our team dashboard?",
+        "exact_hit": false,
+        "nearest_id": "anchor:dashboard_readonly_access",
+        "similarity": 0.767268,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-047",
+        "intent": "dashboard_readonly_access",
+        "query": "I want a team member to see the dashboard but not make changes; how do I set that up?",
+        "exact_hit": false,
+        "nearest_id": "anchor:dashboard_readonly_access",
+        "similarity": 0.698377,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      },
+      {
+        "id": "p-048",
+        "intent": "dashboard_readonly_access",
+        "query": "What role should I assign so a colleague can only read the dashboard?",
+        "exact_hit": false,
+        "nearest_id": "anchor:dashboard_readonly_access",
+        "similarity": 0.772728,
+        "correct_hit_at_threshold": false,
+        "raw_match_at_threshold": false
+      }
+    ],
+    "exact_repeats": [
+      {
+        "id": "password_reset",
+        "query": "How do I reset my password for the customer portal?",
+        "exact_hit": true,
+        "hit_at_threshold": true
+      },
+      {
+        "id": "api_rate_limit_increase",
+        "query": "How can I increase the API rate limit for my organization?",
+        "exact_hit": true,
+        "hit_at_threshold": true
+      },
+      {
+        "id": "download_invoice",
+        "query": "Where can I download the latest invoice for my subscription?",
+        "exact_hit": true,
+        "hit_at_threshold": true
+      },
+      {
+        "id": "verify_webhook_python",
+        "query": "How do I verify webhook signatures in Python?",
+        "exact_hit": true,
+        "hit_at_threshold": true
+      },
+      {
+        "id": "configure_saml_sso",
+        "query": "How do I configure SAML single sign-on for my team?",
+        "exact_hit": true,
+        "hit_at_threshold": true
+      },
+      {
+        "id": "refund_duplicate_charge",
+        "query": "How can I request a refund for a duplicate charge?",
+        "exact_hit": true,
+        "hit_at_threshold": true
+      },
+      {
+        "id": "export_workspace_csv",
+        "query": "How do I export all of my workspace data as CSV?",
+        "exact_hit": true,
+        "hit_at_threshold": true
+      },
+      {
+        "id": "rotate_api_key",
+        "query": "How do I rotate an API key without downtime?",
+        "exact_hit": true,
+        "hit_at_threshold": true
+      },
+      {
+        "id": "delete_account_data",
+        "query": "How do I permanently delete my account and personal data?",
+        "exact_hit": true,
+        "hit_at_threshold": true
+      },
+      {
+        "id": "deploy_new_region",
+        "query": "How do I deploy my application to a new cloud region?",
+        "exact_hit": true,
+        "hit_at_threshold": true
+      },
+      {
+        "id": "webhook_timeout_failures",
+        "query": "Why are my webhook deliveries failing with timeout errors?",
+        "exact_hit": true,
+        "hit_at_threshold": true
+      },
+      {
+        "id": "dashboard_readonly_access",
+        "query": "How do I give a teammate read-only access to the dashboard?",
+        "exact_hit": true,
+        "hit_at_threshold": true
+      }
+    ],
+    "negatives": [
+      {
+        "id": "n-001",
+        "category": "hard",
+        "query": "How do I reset two-factor authentication for the customer portal?",
+        "nearest_id": "anchor:password_reset",
+        "similarity": 0.733383,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-002",
+        "category": "hard",
+        "query": "How do I change the email address on my customer portal account?",
+        "nearest_id": "anchor:password_reset",
+        "similarity": 0.539616,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-003",
+        "category": "hard",
+        "query": "How can I check how many API requests my organization has used today?",
+        "nearest_id": "filler:0173",
+        "similarity": 0.628141,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-004",
+        "category": "hard",
+        "query": "How do I enable rate limiting on my own API gateway?",
+        "nearest_id": "filler:0417",
+        "similarity": 0.745861,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-005",
+        "category": "hard",
+        "query": "Where can I download the latest tax exemption certificate for my organization?",
+        "nearest_id": "anchor:download_invoice",
+        "similarity": 0.445346,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-006",
+        "category": "hard",
+        "query": "How do I change the credit card on file for my subscription?",
+        "nearest_id": "anchor:password_reset",
+        "similarity": 0.390819,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-007",
+        "category": "hard",
+        "query": "How do I verify webhook signatures in Node.js?",
+        "nearest_id": "anchor:verify_webhook_python",
+        "similarity": 0.808811,
+        "false_positive_at_threshold": true
+      },
+      {
+        "id": "n-008",
+        "category": "hard",
+        "query": "How do I send signed outgoing webhooks from a Python app?",
+        "nearest_id": "anchor:verify_webhook_python",
+        "similarity": 0.757389,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-009",
+        "category": "hard",
+        "query": "How do I configure SCIM user provisioning for my team?",
+        "nearest_id": "filler:0002",
+        "similarity": 0.488063,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-010",
+        "category": "hard",
+        "query": "How do I enforce two-factor authentication for my team?",
+        "nearest_id": "anchor:configure_saml_sso",
+        "similarity": 0.489172,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-011",
+        "category": "hard",
+        "query": "How can I request a refund after canceling my annual subscription?",
+        "nearest_id": "anchor:refund_duplicate_charge",
+        "similarity": 0.654679,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-012",
+        "category": "hard",
+        "query": "Why was my card charged twice for one order?",
+        "nearest_id": "anchor:refund_duplicate_charge",
+        "similarity": 0.439291,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-013",
+        "category": "hard",
+        "query": "How do I export all of my workspace data as JSON?",
+        "nearest_id": "anchor:export_workspace_csv",
+        "similarity": 0.750198,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-014",
+        "category": "hard",
+        "query": "How do I import a CSV of contacts into my workspace?",
+        "nearest_id": "anchor:export_workspace_csv",
+        "similarity": 0.692109,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-015",
+        "category": "hard",
+        "query": "How do I revoke a compromised API key immediately?",
+        "nearest_id": "anchor:rotate_api_key",
+        "similarity": 0.552792,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-016",
+        "category": "hard",
+        "query": "How do I rotate database passwords without downtime?",
+        "nearest_id": "anchor:rotate_api_key",
+        "similarity": 0.536672,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-017",
+        "category": "hard",
+        "query": "How do I temporarily deactivate my account?",
+        "nearest_id": "anchor:delete_account_data",
+        "similarity": 0.627326,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-018",
+        "category": "hard",
+        "query": "How do I delete a single workspace member from my team?",
+        "nearest_id": "filler:0097",
+        "similarity": 0.46042,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-019",
+        "category": "hard",
+        "query": "How do I deploy my application to a new environment in the same region?",
+        "nearest_id": "anchor:deploy_new_region",
+        "similarity": 0.803789,
+        "false_positive_at_threshold": true
+      },
+      {
+        "id": "n-020",
+        "category": "hard",
+        "query": "How do I migrate my database to a new cloud region with zero downtime?",
+        "nearest_id": "anchor:deploy_new_region",
+        "similarity": 0.675011,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-021",
+        "category": "hard",
+        "query": "Why are my webhook deliveries failing with 401 authentication errors?",
+        "nearest_id": "anchor:webhook_timeout_failures",
+        "similarity": 0.74583,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-022",
+        "category": "hard",
+        "query": "How do I retry failed webhook deliveries manually?",
+        "nearest_id": "anchor:webhook_timeout_failures",
+        "similarity": 0.758254,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-023",
+        "category": "hard",
+        "query": "How do I give a teammate full administrator access to the dashboard?",
+        "nearest_id": "anchor:dashboard_readonly_access",
+        "similarity": 0.781996,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-024",
+        "category": "hard",
+        "query": "How do I share a dashboard link publicly with people outside my team?",
+        "nearest_id": "filler:0048",
+        "similarity": 0.544016,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-025",
+        "category": "unrelated",
+        "query": "How do I bake sourdough bread with a crispy crust?",
+        "nearest_id": "filler:0279",
+        "similarity": 0.199267,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-026",
+        "category": "unrelated",
+        "query": "What's the best time of year to visit Kyoto, Japan?",
+        "nearest_id": "filler:0354",
+        "similarity": 0.214236,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-027",
+        "category": "unrelated",
+        "query": "Who won the 2022 FIFA World Cup?",
+        "nearest_id": "filler:0048",
+        "similarity": 0.180975,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-028",
+        "category": "unrelated",
+        "query": "How many kilometers are in a marathon?",
+        "nearest_id": "filler:0173",
+        "similarity": 0.194447,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-029",
+        "category": "unrelated",
+        "query": "How do I knit a wool scarf for a beginner?",
+        "nearest_id": "filler:0385",
+        "similarity": 0.162295,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-030",
+        "category": "unrelated",
+        "query": "What are the health benefits of drinking green tea?",
+        "nearest_id": "filler:0010",
+        "similarity": 0.158746,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-031",
+        "category": "unrelated",
+        "query": "How do I improve my freestyle swimming technique?",
+        "nearest_id": "filler:0008",
+        "similarity": 0.192388,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-032",
+        "category": "unrelated",
+        "query": "What is the capital city of Australia?",
+        "nearest_id": "anchor:deploy_new_region",
+        "similarity": 0.126859,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-033",
+        "category": "unrelated",
+        "query": "How do I make a vegetarian lasagna?",
+        "nearest_id": "filler:0275",
+        "similarity": 0.183144,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-034",
+        "category": "unrelated",
+        "query": "How do I train a puppy to sit and stay?",
+        "nearest_id": "filler:0341",
+        "similarity": 0.190377,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-035",
+        "category": "unrelated",
+        "query": "What is the tallest mountain in South America?",
+        "nearest_id": "filler:0444",
+        "similarity": 0.15121,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-036",
+        "category": "unrelated",
+        "query": "How do I start a vegetable garden in a small backyard?",
+        "nearest_id": "anchor:deploy_new_region",
+        "similarity": 0.279814,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-037",
+        "category": "unrelated",
+        "query": "Explain the difference between a simile and a metaphor.",
+        "nearest_id": "filler:0122",
+        "similarity": 0.107383,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-038",
+        "category": "unrelated",
+        "query": "How do I tune a six-string acoustic guitar?",
+        "nearest_id": "filler:0298",
+        "similarity": 0.175893,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-039",
+        "category": "unrelated",
+        "query": "What are the rules of cricket?",
+        "nearest_id": "filler:0020",
+        "similarity": 0.203395,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-040",
+        "category": "unrelated",
+        "query": "How do I brew pour-over coffee at home?",
+        "nearest_id": "filler:0370",
+        "similarity": 0.168407,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-041",
+        "category": "unrelated",
+        "query": "Which planets are visible tonight without a telescope?",
+        "nearest_id": "filler:0153",
+        "similarity": 0.187855,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-042",
+        "category": "unrelated",
+        "query": "How do I calculate the area of a circle?",
+        "nearest_id": "filler:0290",
+        "similarity": 0.230798,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-043",
+        "category": "unrelated",
+        "query": "What is the history of the Olympic Games?",
+        "nearest_id": "filler:0227",
+        "similarity": 0.218083,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-044",
+        "category": "unrelated",
+        "query": "How do I get better at chess openings?",
+        "nearest_id": "filler:0324",
+        "similarity": 0.11172,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-045",
+        "category": "unrelated",
+        "query": "How do I remove red wine stains from a cotton tablecloth?",
+        "nearest_id": "anchor:password_reset",
+        "similarity": 0.181046,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-046",
+        "category": "unrelated",
+        "query": "What are the main causes of the French Revolution?",
+        "nearest_id": "filler:0105",
+        "similarity": 0.160319,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-047",
+        "category": "unrelated",
+        "query": "How do I plan a weekend road trip along the coast?",
+        "nearest_id": "filler:0354",
+        "similarity": 0.25839,
+        "false_positive_at_threshold": false
+      },
+      {
+        "id": "n-048",
+        "category": "unrelated",
+        "query": "What is the best way to store fresh basil?",
+        "nearest_id": "filler:0401",
+        "similarity": 0.268035,
+        "false_positive_at_threshold": false
+      }
+    ]
+  },
+  "methodology_notes": [
+    "Exact-only baseline uses the same warmed cache and looks up the full canonical request only.",
+    "Semantic-cache hits on paraphrases require the nearest cached entry to be the correct intent's anchor at or above the threshold.",
+    "False positives count any negative whose nearest cached entry has similarity at or above the threshold.",
+    "Threshold is selected in-sample on this curated dataset; production thresholds should be calibrated on real traffic.",
+    "The 488 synthetic filler entries are generated from templates and share the benchmark namespace.",
+    "Latency excludes index warm-up; end-to-end latency includes a real uvicorn loopback server and httpx client."
+  ]
+}

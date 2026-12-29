@@ -1,0 +1,26 @@
+# Virtual environments and local tooling
+.venv/
+.uv/
+.python-version
+
+# Downloaded model weights (fetch with scripts/download_models.py)
+models/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Local scratch / secrets / editor files
+.env
+.env.*
+.DS_Store
+*.log
+

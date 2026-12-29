@@ -1,0 +1,48 @@
+{"id": "n-001", "category": "hard", "query": "How do I reset two-factor authentication for the customer portal?"}
+{"id": "n-002", "category": "hard", "query": "How do I change the email address on my customer portal account?"}
+{"id": "n-003", "category": "hard", "query": "How can I check how many API requests my organization has used today?"}
+{"id": "n-004", "category": "hard", "query": "How do I enable rate limiting on my own API gateway?"}
+{"id": "n-005", "category": "hard", "query": "Where can I download the latest tax exemption certificate for my organization?"}
+{"id": "n-006", "category": "hard", "query": "How do I change the credit card on file for my subscription?"}
+{"id": "n-007", "category": "hard", "query": "How do I verify webhook signatures in Node.js?"}
+{"id": "n-008", "category": "hard", "query": "How do I send signed outgoing webhooks from a Python app?"}
+{"id": "n-009", "category": "hard", "query": "How do I configure SCIM user provisioning for my team?"}
+{"id": "n-010", "category": "hard", "query": "How do I enforce two-factor authentication for my team?"}
+{"id": "n-011", "category": "hard", "query": "How can I request a refund after canceling my annual subscription?"}
+{"id": "n-012", "category": "hard", "query": "Why was my card charged twice for one order?"}
+{"id": "n-013", "category": "hard", "query": "How do I export all of my workspace data as JSON?"}
+{"id": "n-014", "category": "hard", "query": "How do I import a CSV of contacts into my workspace?"}
+{"id": "n-015", "category": "hard", "query": "How do I revoke a compromised API key immediately?"}
+{"id": "n-016", "category": "hard", "query": "How do I rotate database passwords without downtime?"}
+{"id": "n-017", "category": "hard", "query": "How do I temporarily deactivate my account?"}
+{"id": "n-018", "category": "hard", "query": "How do I delete a single workspace member from my team?"}
+{"id": "n-019", "category": "hard", "query": "How do I deploy my application to a new environment in the same region?"}
+{"id": "n-020", "category": "hard", "query": "How do I migrate my database to a new cloud region with zero downtime?"}
+{"id": "n-021", "category": "hard", "query": "Why are my webhook deliveries failing with 401 authentication errors?"}
+{"id": "n-022", "category": "hard", "query": "How do I retry failed webhook deliveries manually?"}
+{"id": "n-023", "category": "hard", "query": "How do I give a teammate full administrator access to the dashboard?"}
+{"id": "n-024", "category": "hard", "query": "How do I share a dashboard link publicly with people outside my team?"}
+{"id": "n-025", "category": "unrelated", "query": "How do I bake sourdough bread with a crispy crust?"}
+{"id": "n-026", "category": "unrelated", "query": "What's the best time of year to visit Kyoto, Japan?"}
+{"id": "n-027", "category": "unrelated", "query": "Who won the 2022 FIFA World Cup?"}
+{"id": "n-028", "category": "unrelated", "query": "How many kilometers are in a marathon?"}
+{"id": "n-029", "category": "unrelated", "query": "How do I knit a wool scarf for a beginner?"}
+{"id": "n-030", "category": "unrelated", "query": "What are the health benefits of drinking green tea?"}
+{"id": "n-031", "category": "unrelated", "query": "How do I improve my freestyle swimming technique?"}
+{"id": "n-032", "category": "unrelated", "query": "What is the capital city of Australia?"}
+{"id": "n-033", "category": "unrelated", "query": "How do I make a vegetarian lasagna?"}
+{"id": "n-034", "category": "unrelated", "query": "How do I train a puppy to sit and stay?"}
+{"id": "n-035", "category": "unrelated", "query": "What is the tallest mountain in South America?"}
+{"id": "n-036", "category": "unrelated", "query": "How do I start a vegetable garden in a small backyard?"}
+{"id": "n-037", "category": "unrelated", "query": "Explain the difference between a simile and a metaphor."}
+{"id": "n-038", "category": "unrelated", "query": "How do I tune a six-string acoustic guitar?"}
+{"id": "n-039", "category": "unrelated", "query": "What are the rules of cricket?"}
+{"id": "n-040", "category": "unrelated", "query": "How do I brew pour-over coffee at home?"}
+{"id": "n-041", "category": "unrelated", "query": "Which planets are visible tonight without a telescope?"}
+{"id": "n-042", "category": "unrelated", "query": "How do I calculate the area of a circle?"}
+{"id": "n-043", "category": "unrelated", "query": "What is the history of the Olympic Games?"}
+{"id": "n-044", "category": "unrelated", "query": "How do I get better at chess openings?"}
+{"id": "n-045", "category": "unrelated", "query": "How do I remove red wine stains from a cotton tablecloth?"}
+{"id": "n-046", "category": "unrelated", "query": "What are the main causes of the French Revolution?"}
+{"id": "n-047", "category": "unrelated", "query": "How do I plan a weekend road trip along the coast?"}
+{"id": "n-048", "category": "unrelated", "query": "What is the best way to store fresh basil?"}

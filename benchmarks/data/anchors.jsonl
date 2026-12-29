@@ -1,0 +1,12 @@
+{"id": "password_reset", "canonical": "How do I reset my password for the customer portal?"}
+{"id": "api_rate_limit_increase", "canonical": "How can I increase the API rate limit for my organization?"}
+{"id": "download_invoice", "canonical": "Where can I download the latest invoice for my subscription?"}
+{"id": "verify_webhook_python", "canonical": "How do I verify webhook signatures in Python?"}
+{"id": "configure_saml_sso", "canonical": "How do I configure SAML single sign-on for my team?"}
+{"id": "refund_duplicate_charge", "canonical": "How can I request a refund for a duplicate charge?"}
+{"id": "export_workspace_csv", "canonical": "How do I export all of my workspace data as CSV?"}
+{"id": "rotate_api_key", "canonical": "How do I rotate an API key without downtime?"}
+{"id": "delete_account_data", "canonical": "How do I permanently delete my account and personal data?"}
+{"id": "deploy_new_region", "canonical": "How do I deploy my application to a new cloud region?"}
+{"id": "webhook_timeout_failures", "canonical": "Why are my webhook deliveries failing with timeout errors?"}
+{"id": "dashboard_readonly_access", "canonical": "How do I give a teammate read-only access to the dashboard?"}

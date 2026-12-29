@@ -1,0 +1,48 @@
+{"id": "p-001", "intent": "password_reset", "query": "I forgot my password to the customer portal, what should I do?"}
+{"id": "p-002", "intent": "password_reset", "query": "What is the process to change my customer portal password?"}
+{"id": "p-003", "intent": "password_reset", "query": "I can't sign in because I lost my customer portal password."}
+{"id": "p-004", "intent": "password_reset", "query": "What steps recover access to my customer portal account?"}
+{"id": "p-005", "intent": "api_rate_limit_increase", "query": "What is the procedure to raise our organization's API request limit?"}
+{"id": "p-006", "intent": "api_rate_limit_increase", "query": "Our integration is hitting API throttling; how do we get a higher quota?"}
+{"id": "p-007", "intent": "api_rate_limit_increase", "query": "Where do I request more API calls per minute for my company?"}
+{"id": "p-008", "intent": "api_rate_limit_increase", "query": "How can our team increase the maximum number of API requests allowed?"}
+{"id": "p-009", "intent": "download_invoice", "query": "How do I get a copy of the most recent bill for my plan?"}
+{"id": "p-010", "intent": "download_invoice", "query": "I need a PDF of this month's subscription invoice; where is it?"}
+{"id": "p-011", "intent": "download_invoice", "query": "What's the link to view and save my newest billing statement?"}
+{"id": "p-012", "intent": "download_invoice", "query": "Can you tell me how to retrieve my current invoice from the billing page?"}
+{"id": "p-013", "intent": "verify_webhook_python", "query": "What is the correct way to validate incoming webhook signatures with Python?"}
+{"id": "p-014", "intent": "verify_webhook_python", "query": "Show me how to check that a webhook request is authentic using Python."}
+{"id": "p-015", "intent": "verify_webhook_python", "query": "I'm implementing webhook signature verification in a Python service; how should I do it?"}
+{"id": "p-016", "intent": "verify_webhook_python", "query": "How can my Python app confirm the HMAC signature on a webhook payload?"}
+{"id": "p-017", "intent": "configure_saml_sso", "query": "What steps are needed to set up SAML-based SSO for our workspace?"}
+{"id": "p-018", "intent": "configure_saml_sso", "query": "Can you walk me through enabling single sign-on with SAML for my team?"}
+{"id": "p-019", "intent": "configure_saml_sso", "query": "How do I connect our identity provider using SAML so my team can use SSO?"}
+{"id": "p-020", "intent": "configure_saml_sso", "query": "What's required to turn on SAML SSO for our organization's users?"}
+{"id": "p-021", "intent": "refund_duplicate_charge", "query": "I was billed twice this month; how do I get my money back?"}
+{"id": "p-022", "intent": "refund_duplicate_charge", "query": "What is the process for getting a refund after being charged two times?"}
+{"id": "p-023", "intent": "refund_duplicate_charge", "query": "My card shows a double payment to you; how can I request reimbursement?"}
+{"id": "p-024", "intent": "refund_duplicate_charge", "query": "How do I dispute and recover the extra payment from a duplicate billing?"}
+{"id": "p-025", "intent": "export_workspace_csv", "query": "What's the best way to download every record in my workspace as a CSV file?"}
+{"id": "p-026", "intent": "export_workspace_csv", "query": "Can you tell me how to get a complete CSV export of our workspace data?"}
+{"id": "p-027", "intent": "export_workspace_csv", "query": "I need to extract all data from my workspace into CSV format; where do I start?"}
+{"id": "p-028", "intent": "export_workspace_csv", "query": "What steps do I take to save the entire workspace dataset to a CSV file?"}
+{"id": "p-029", "intent": "rotate_api_key", "query": "What's the safest way to replace a live API key without breaking my application?"}
+{"id": "p-030", "intent": "rotate_api_key", "query": "How can I roll over an API key while keeping my service running continuously?"}
+{"id": "p-031", "intent": "rotate_api_key", "query": "What procedure lets me swap out an API key without causing outages?"}
+{"id": "p-032", "intent": "rotate_api_key", "query": "I need to renew a production API key without interrupting live traffic; how?"}
+{"id": "p-033", "intent": "delete_account_data", "query": "What's the process to close my account and erase my information for good?"}
+{"id": "p-034", "intent": "delete_account_data", "query": "I want to remove my account entirely, including all stored personal data; how do I do that?"}
+{"id": "p-035", "intent": "delete_account_data", "query": "How can I request full deletion of my profile and personal information?"}
+{"id": "p-036", "intent": "delete_account_data", "query": "Where do I go to cancel my account permanently and wipe my data?"}
+{"id": "p-037", "intent": "deploy_new_region", "query": "What steps should I follow to launch my app in another geographic region?"}
+{"id": "p-038", "intent": "deploy_new_region", "query": "How can I stand up my service in an additional region in the cloud?"}
+{"id": "p-039", "intent": "deploy_new_region", "query": "What's involved in moving my application deployment to a different region?"}
+{"id": "p-040", "intent": "deploy_new_region", "query": "Can you explain how to provision my app in a second cloud region?"}
+{"id": "p-041", "intent": "webhook_timeout_failures", "query": "My webhook endpoint keeps timing out and missing events; what's wrong?"}
+{"id": "p-042", "intent": "webhook_timeout_failures", "query": "What causes webhook requests to fail because of timeouts?"}
+{"id": "p-043", "intent": "webhook_timeout_failures", "query": "Why do my outgoing webhooks keep hitting timeout errors during delivery?"}
+{"id": "p-044", "intent": "webhook_timeout_failures", "query": "My webhook deliveries are not arriving and the logs show timeout failures; why?"}
+{"id": "p-045", "intent": "dashboard_readonly_access", "query": "What's the easiest way to let a coworker view the dashboard without edit rights?"}
+{"id": "p-046", "intent": "dashboard_readonly_access", "query": "How can I grant someone view-only permission on our team dashboard?"}
+{"id": "p-047", "intent": "dashboard_readonly_access", "query": "I want a team member to see the dashboard but not make changes; how do I set that up?"}
+{"id": "p-048", "intent": "dashboard_readonly_access", "query": "What role should I assign so a colleague can only read the dashboard?"}
